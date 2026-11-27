@@ -1,14 +1,17 @@
-# Application
-NODE_ENV=development
-PORT=5000
+import { createServer } from "node:http";
+import app from "./app.js";
+import { env } from "./config/env.js";
 
-# Database
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=chatflow_db
-DB_USER=postgres
-DB_PASSWORD=your_postgres_password
+// Create HTTP server
+const httpServer = createServer(app);
 
-# JWT
-JWT_SECRET=your_super_secret_key
-JWT_EXPIRES_IN=15m
+// Start server
+httpServer.listen(env.PORT, () => {
+  console.log(`
+ ChatFlow API Server Started
+
+Environment: ${env.NODE_ENV}
+Port: ${env.PORT}
+URL: http://localhost:${env.PORT}
+  `);
+});
