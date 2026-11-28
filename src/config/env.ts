@@ -13,6 +13,8 @@ const envSchema = z.object({
     DB_PORT: z.coerce.number().int().positive(),
     DB_NAME: z.string().min(1),
     DB_USER: z.string().min(1),
+    DB_PASSWORD: z.string().min(1),
+
 
     JWT_SECRET:z.string().min(23),
     JWT_EXPIRES_IN: z.string().default("15m"),
